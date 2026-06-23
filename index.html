@@ -353,9 +353,69 @@ section,nav,footer{position:relative;z-index:10;background:#07070f}
 }
 .cert-card.placeholder .cert-name{color:var(--muted);font-weight:400;font-size:0.82rem;font-family:'Space Mono',monospace}
 
-footer{
-  padding:2rem 2.5rem;border-top:1px solid var(--border);
-  text-align:center;font-size:0.78rem;color:var(--muted);font-family:'Space Mono',monospace;
+/* FOOTER */
+.footer{
+  position:relative;z-index:10;
+  background:#07070f;
+  border-top:1px solid var(--border);
+  padding:4rem 2.5rem 2rem;
+}
+.footer-grid{
+  max-width:960px;margin:0 auto;
+  display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;
+  padding-bottom:3rem;
+  border-bottom:1px solid var(--border);
+}
+.footer-brand-name{
+  font-family:'Space Mono',monospace;
+  font-size:1.1rem;font-weight:700;color:var(--accent2);
+  margin-bottom:0.75rem;
+}
+.footer-brand-name span{color:var(--accent3)}
+.footer-bio{
+  font-size:0.88rem;color:var(--muted);line-height:1.8;
+  margin-bottom:1.25rem;max-width:260px;
+}
+.footer-socials{display:flex;gap:0.75rem}
+.fsocial{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--bg3);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;transition:border-color 0.2s,transform 0.2s,background 0.2s;
+}
+.fsocial:hover{border-color:var(--accent2);background:rgba(139,92,246,0.1);transform:translateY(-2px)}
+.fsocial svg{width:16px;height:16px;stroke:var(--muted)}
+.fsocial:hover svg{stroke:var(--accent2)}
+.footer-col-title{
+  font-size:0.78rem;font-weight:600;color:var(--text);
+  letter-spacing:0.1em;text-transform:uppercase;
+  font-family:'Space Mono',monospace;margin-bottom:1.25rem;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:0.65rem}
+.footer-links a{
+  font-size:0.88rem;color:var(--muted);text-decoration:none;
+  transition:color 0.2s;display:flex;align-items:center;gap:0.4rem;
+}
+.footer-links a::before{content:'→';font-size:0.75rem;opacity:0;transition:opacity 0.2s,transform 0.2s;transform:translateX(-4px)}
+.footer-links a:hover{color:var(--text)}
+.footer-links a:hover::before{opacity:1;transform:translateX(0)}
+.footer-bottom{
+  max-width:960px;margin:0 auto;
+  padding-top:1.75rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.footer-copy{font-size:0.78rem;color:var(--muted);font-family:'Space Mono',monospace}
+.footer-copy span{color:var(--accent2)}
+.footer-back{
+  font-size:0.78rem;color:var(--muted);font-family:'Space Mono',monospace;
+  text-decoration:none;display:flex;align-items:center;gap:0.4rem;
+  transition:color 0.2s,transform 0.2s;
+}
+.footer-back:hover{color:var(--accent2);transform:translateY(-2px)}
+
+@media(max-width:700px){
+  .footer-grid{grid-template-columns:1fr;gap:2rem}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
 }
  
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
@@ -389,14 +449,14 @@ footer{
 </nav>
  
 <!-- HERO -->
-<div class="hero">
+<div class="hero" id="home">
   <div class="hero-badge">
     <span class="badge-dot"></span>
     Available for internships &amp; collaborations
   </div>
   <h1>
-    <span class="line1">Computer Science Student &</span>
-    <span class="line2">Frontend Developer </span>
+    <span class="line1">Frontend Dev.</span>
+    <span class="line2">This student can build real porjects. </span>
   </h1>
   <p class="hero-sub">
     
@@ -425,12 +485,9 @@ footer{
     <h2 class="s-title reveal">The human behind the code</h2>
     <div class="about-grid">
       <div class="about-text reveal">
-        <p>I started learning web development out of curiosity and
-          quickly fell in love with building things people can actually use.</p>
-        <p>Today, I focus on creating responsive applications,
-          learning modern technologies, and continuously improving
-          my development skills through projects and internships.</p>
-        <p>Outside of code — I'm into music, upgrading myself by learning new skills. It Keeps me balanced!</p>
+        <p>Hi! I'm Avika Sharma — a CS student who doesn't just study development, I actually build things. From coding a Tinder-style pet matchmaking app <strong>Pawsite</strong> to assembling <strong>humanoid robots</strong> and autonomous cars during my IoT training at Ducat</p>
+        <p>I care deeply about clean UI, smooth interactions, and writing code that actually makes sense to the next person reading it. Currently interning at Kaeera InfoTechnology where I'm building real-world frontend applications.</p>
+        <p>Outside of code — I'm into music and constantly upgrading myself. I believe the best developers never stop being curious.</p>
       </div>
       <div class="card-grid reveal">
         <div class="info-card">
@@ -535,7 +592,7 @@ footer{
           <div class="exp-company">DUCAT </div>
           <div class="exp-date">January 2026 – Feburary 2026</div>
           <ul class="exp-bullets">
-            <li>Completed hands-on IoT training working with hardware and embedded systems.</strong> — a Tinder-style pet matchmaking app with auth, profiles, and match simulation.</li>
+            <li>Completed hands-on IoT training working with hardware and embedded systems.</strong></li>
             <li>Built and programmed a WiFi-controlled car using microcontrollers and wireless communication modules.</li>
             <li>Assembled and programmed a humanoid robot, learning locomotion and joint coordination.</li>
             <p>Gained practical experience collaborating with peers on real-world hardware-software integration.</p>
@@ -645,24 +702,24 @@ footer{
       <div class="cert-card reveal">
         <div class="cert-name">Responsive Web Design</div>
         <div class="cert-issuer">freeCodeCamp</div>
-        <div class="cert-date">on going</div>
+        <div class="cert-date">In Progress</div>
       </div>
 
       <div class="cert-card reveal">
         <div class="cert-name">JavaScript Algorithms & Data Structures</div>
         <div class="cert-issuer">freeCodeCamp</div>
-        <div class="cert-date">on going</div>
+        <div class="cert-date">In Progress</div>
       </div>
 
       <!-- ADD MORE REAL CERTS HERE — just duplicate a .cert-card block above -->
 
       <!-- Placeholder slots — remove these once you fill in real ones -->
-      <div class="cert-card placeholder reveal">
+      <!-- <div class="cert-card placeholder reveal">
         <div class="cert-name">+ Add certificate soon</div>
       </div>
       <div class="cert-card placeholder reveal">
         <div class="cert-name">+ Add certificate soon</div>
-      </div>
+      </div> -->
 
     </div>
   </div>
@@ -694,8 +751,56 @@ footer{
   </div>
 </section>
  
-<footer>
-  Designed &amp; built by Avika Sharma &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; Made with ♥ 
+<footer class="footer">
+  <div class="footer-grid">
+
+    <!-- COL 1 — Brand -->
+    <div>
+      <div class="footer-brand-name"><span>&lt;</span>Avika Sharma<span>/&gt;</span></div>
+      <p class="footer-bio">A CS student who loves building clean, creative things for the web. Open to internships, collabs, and cool ideas.</p>
+      <div class="footer-socials">
+        <a class="fsocial" href="mailto:asyougram@gmail.com" title="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+        <a class="fsocial" href="https://github.com/asyougram-hub" target="_blank" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+        <a class="fsocial" href="https://linkedin.com/in/avika-sharma-b08096321" target="_blank" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V9h4v2a6 6 0 0 1 6-3z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- COL 2 — Quick Links -->
+    <div>
+      <p class="footer-col-title">Navigate</p>
+      <ul class="footer-links">
+        <li><a href="#project">Project</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- COL 3 — Contact Info -->
+    <div>
+      <p class="footer-col-title">Get In Touch</p>
+      <ul class="footer-links">
+        <li><a href="mailto:asyougram@gmail.com">asyougram@gmail.com</a></li>
+        <li><a href="https://github.com/asyougram-hub" target="_blank">github.com/asyougram-hub</a></li>
+        <li><a href="https://linkedin.com/in/avika-sharma-b08096321" target="_blank">linkedin.com/in/yourprofile</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 <span>Avika Sharma</span> · Built with HTML, CSS & JS</p>
+    <a class="footer-back" href="#home">Back to top ↑</a>
+  </div>
 </footer>
  
 <script>
